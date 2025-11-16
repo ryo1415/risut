@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>こくちーずプロ 情報抽出</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>イベント情報抽出</h1>
+    <button id="extractBtn" class="btn-primary">情報を抽出</button>
+    <button id="copyBtn" class="btn-secondary" style="display: none;">コピー</button>
+    <button id="exportBtn" class="btn-secondary" style="display: none; background-color: #FF9800;">スプレッドシートに出力</button>
+    
+    <div id="result" class="result-container" style="display: none;">
+      <div class="info-section">
+        <h2>基本情報</h2>
+        <div class="info-item">
+          <label>イベントタイトル:</label>
+          <span id="title"></span>
+        </div>
+        <div class="info-item">
+          <label>説明:</label>
+          <span id="description"></span>
+        </div>
+        <div class="info-item">
+          <label>開催日:</label>
+          <span id="eventDate"></span>
+        </div>
+        <div class="info-item" id="allDatesContainer" style="display: none;">
+          <label>すべての開催日:</label>
+          <div id="allEventDates"></div>
+        </div>
+        <div class="info-item">
+          <label>イベントURL:</label>
+          <a id="eventUrl" href="#" target="_blank"></a>
+        </div>
+        <div class="info-item">
+          <label>短縮URL:</label>
+          <a id="shortUrl" href="#" target="_blank"></a>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>イベント状況</h2>
+        <div class="info-item">
+          <label>イベント状態:</label>
+          <span id="eventStatus"></span>
+        </div>
+        <div class="info-item">
+          <label>募集期間:</label>
+          <span id="recruitmentPeriod"></span>
+        </div>
+        <div class="info-item">
+          <label>イベント形態:</label>
+          <span id="eventType"></span>
+        </div>
+        <div class="info-item">
+          <label>料金制度:</label>
+          <span id="pricingType"></span>
+        </div>
+        <div class="info-item">
+          <label>支払方法:</label>
+          <span id="paymentMethod"></span>
+        </div>
+        <div class="info-item">
+          <label>支払先メール:</label>
+          <span id="paymentEmail"></span>
+        </div>
+        <div class="info-item">
+          <label>公開モード:</label>
+          <span id="publicMode"></span>
+        </div>
+        <div class="info-item">
+          <label>イベントグレード:</label>
+          <span id="eventGrade"></span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>申込状況</h2>
+        <div class="info-item">
+          <label>申込数:</label>
+          <span id="entryCount"></span>
+        </div>
+        <div class="info-item">
+          <label>申込状態:</label>
+          <span id="entryStatus"></span>
+        </div>
+        <div class="info-item">
+          <label>販売金額:</label>
+          <span id="totalSales"></span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>チケット情報</h2>
+        <div id="tickets"></div>
+      </div>
+
+      <div class="info-section" id="participantSection" style="display: none;">
+        <h2>参加者情報</h2>
+        <div class="info-item">
+          <label>総参加者数:</label>
+          <span id="totalParticipants"></span>
+        </div>
+        <div id="participantsList"></div>
+      </div>
+    </div>
+
+    <div id="error" class="error-message" style="display: none;"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+
